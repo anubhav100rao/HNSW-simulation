@@ -86,7 +86,7 @@ export default function LayerView({
               x={node.x}
               y={node.y - 9}
               textAnchor="middle"
-              fill={COLORS.textDim}
+              style={{ fill: 'var(--color-text-dim)' }}
               fontSize="9"
               fontFamily="'JetBrains Mono', monospace"
             >

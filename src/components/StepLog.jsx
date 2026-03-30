@@ -3,7 +3,7 @@ import { COLORS } from '../constants.js';
 
 // ── Layer badge ───────────────────────────────────────────────────────────────
 function LayerBadge({ layer }) {
-  const color = COLORS.layers[layer] ?? COLORS.textDim;
+  const color = COLORS.layers[layer] ?? 'var(--color-text-dim)';
   return (
     <span
       style={{
@@ -28,7 +28,7 @@ function LayerBadge({ layer }) {
 }
 
 // ── Node chip ─────────────────────────────────────────────────────────────────
-function NodeChip({ id, color = COLORS.text }) {
+function NodeChip({ id, color = 'var(--color-text)' }) {
   return (
     <span
       style={{
@@ -114,10 +114,10 @@ function StepRow({ step }) {
     case 'traverse':
       return (
         <div className="log-row log-row-indent">
-          <Icon emoji="↓" color={COLORS.textDim} />
+          <Icon emoji="↓" color={'var(--color-text-dim)'} />
           <LayerBadge layer={step.layer} />
           <span className="log-text">Traverse from</span>
-          <NodeChip id={step.current} color={COLORS.text} />
+          <NodeChip id={step.current} color={'var(--color-text)'} />
         </div>
       );
 
@@ -127,7 +127,7 @@ function StepRow({ step }) {
           <Icon emoji="⤳" color={COLORS.orange} />
           <LayerBadge layer={step.layer} />
           <span className="log-text">Greedy</span>
-          <NodeChip id={step.from} color={COLORS.textDim} />
+          <NodeChip id={step.from} color={'var(--color-text-dim)'} />
           <Arrow />
           <NodeChip id={step.to} color={COLORS.orange} />
         </div>
@@ -136,10 +136,10 @@ function StepRow({ step }) {
     case 'search_layer':
       return (
         <div className="log-row log-row-indent">
-          <Icon emoji="◎" color={COLORS.textDim} />
+          <Icon emoji="◎" color={'var(--color-text-dim)'} />
           <LayerBadge layer={step.layer} />
           <span className="log-text">Search from</span>
-          <NodeChip id={step.current} color={COLORS.text} />
+          <NodeChip id={step.current} color={'var(--color-text)'} />
         </div>
       );
 
@@ -163,7 +163,7 @@ function StepRow({ step }) {
           <Icon emoji="▸" color={COLORS.search} />
           <LayerBadge layer={step.layer} />
           <span className="log-text">Enter at</span>
-          <NodeChip id={step.current} color={COLORS.text} />
+          <NodeChip id={step.current} color={'var(--color-text)'} />
         </div>
       );
 
@@ -175,18 +175,18 @@ function StepRow({ step }) {
           <span className="log-text" style={{ color: COLORS.search }}>
             Closer
           </span>
-          <NodeChip id={step.from} color={COLORS.textDim} />
+          <NodeChip id={step.from} color={'var(--color-text-dim)'} />
           <Arrow />
-          <NodeChip id={step.to} color={COLORS.search} />
+          <NodeChip id={step.to} color={'var(--color-text-dim)'} />
         </div>
       );
 
     case 'search_visit':
       return (
         <div className="log-row log-row-indent log-row-indent2">
-          <Icon emoji="·" color={COLORS.textDim} />
+          <Icon emoji="·" color={'var(--color-text-dim)'} />
           <span className="log-text">Visit</span>
-          <NodeChip id={step.nodeId} color={COLORS.textDim} />
+          <NodeChip id={step.nodeId} color={'var(--color-text-dim)'} />
           <span className="log-dist">d={step.dist.toFixed(1)}</span>
         </div>
       );
@@ -209,7 +209,7 @@ function StepRow({ step }) {
     default:
       return (
         <div className="log-row">
-          <Icon emoji="?" color={COLORS.textDim} />
+          <Icon emoji="?" color={'var(--color-text-dim)'} />
           <span className="log-text">{JSON.stringify(step)}</span>
         </div>
       );

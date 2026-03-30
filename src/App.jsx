@@ -3,6 +3,31 @@ import { createHNSW, insertNode, searchNN } from './hnsw.js';
 import { COLORS, CANVAS_W, CANVAS_H } from './constants.js';
 import LayerView from './components/LayerView.jsx';
 import StepLog from './components/StepLog.jsx';
+import { useTheme } from './hooks/useTheme.js';
+
+const THEMES = [
+  { value: 'dark',   icon: '🌙', label: 'Dark' },
+  { value: 'light',  icon: '☀️', label: 'Light' },
+];
+
+function ThemeToggle({ preference, setPreference }) {
+  return (
+    <div className="theme-toggle" role="group" aria-label="Color theme">
+      {THEMES.map(({ value, icon, label }) => (
+        <button
+          key={value}
+          className={`theme-btn ${preference === value ? 'theme-btn-active' : ''}`}
+          onClick={() => setPreference(value)}
+          title={`${label} theme`}
+          aria-pressed={preference === value}
+        >
+          <span className="theme-btn-icon">{icon}</span>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Deep-clones a graph structure so mutations inside HNSW functions
@@ -23,6 +48,7 @@ function cloneGraph(graph) {
 }
 
 export default function App() {
+  const [preference, setPreference] = useTheme();
   const [graph, setGraph] = useState(createHNSW);
   const [mode, setMode] = useState('insert'); // 'insert' | 'search'
   const [allSteps, setAllSteps] = useState([]);
@@ -134,17 +160,22 @@ export default function App() {
     <div className="app">
       {/* ── Header ── */}
       <header className="header">
-        <div className="header-row">
-          <h1>
-            <span className="accent">HNSW</span> Simulator
-          </h1>
-          <span className="header-subtitle">Hierarchical Navigable Small World</span>
+        <div className="header-main">
+          <div>
+            <div className="header-row">
+              <h1>
+                <span className="accent">HNSW</span> Simulator
+              </h1>
+              <span className="header-subtitle">Hierarchical Navigable Small World</span>
+            </div>
+            <p>
+              Click the canvas to <strong>insert</strong> nodes or <strong>search</strong> for
+              nearest neighbors. Each node is assigned a random layer level — higher layers act
+              as express lanes for fast approximate search.
+            </p>
+          </div>
+          <ThemeToggle preference={preference} setPreference={setPreference} />
         </div>
-        <p>
-          Click the canvas to <strong>insert</strong> nodes or <strong>search</strong> for
-          nearest neighbors. Each node is assigned a random layer level — higher layers act
-          as express lanes for fast approximate search.
-        </p>
       </header>
 
       <div className="main-grid">
@@ -211,7 +242,7 @@ export default function App() {
                   <path
                     d="M 40 0 L 0 0 0 40"
                     fill="none"
-                    stroke={COLORS.panelBorder}
+                    style={{ stroke: 'var(--color-border)' }}
                     strokeWidth="0.5"
                   />
                 </pattern>
@@ -256,9 +287,9 @@ export default function App() {
                   className="btn-sm"
                   onClick={() => setActiveLayer(isActive ? null : l)}
                   style={{
-                    borderColor: isActive ? COLORS.layers[l] : COLORS.panelBorder,
+                    borderColor: isActive ? COLORS.layers[l] : 'var(--color-border)',
                     background: isActive ? COLORS.layers[l] + '22' : 'transparent',
-                    color: isActive ? COLORS.layers[l] : COLORS.textDim,
+                    color: isActive ? COLORS.layers[l] : 'var(--color-text-dim)',
                   }}
                 >
                   L{l} ({stats.layerCounts[l]})
@@ -356,8 +387,8 @@ export default function App() {
               </h2>
               {searchResults.map((r, i) => (
                 <div key={i} className="search-result-row">
-                  <span style={{ color: COLORS.text }}>Node {r.id}</span>
-                  <span style={{ color: COLORS.textDim }}>d={r.dist.toFixed(2)}</span>
+                  <span style={{ color: 'var(--color-text)' }}>Node {r.id}</span>
+                  <span style={{ color: 'var(--color-text-dim)' }}>d={r.dist.toFixed(2)}</span>
                 </div>
               ))}
             </section>
