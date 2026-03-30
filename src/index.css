@@ -487,6 +487,51 @@ body {
   margin-bottom: 0;
 }
 
+/* Horizontal row variant — used below the canvas */
+.how-it-works-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 12px 16px;
+}
+
+.how-it-works-item {
+  flex: 1;
+  padding: 0 14px;
+}
+
+.how-it-works-item:first-child {
+  padding-left: 0;
+}
+
+.how-it-works-item:last-child {
+  padding-right: 0;
+}
+
+.how-it-works-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.how-it-works-item p {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.how-it-works-divider {
+  width: 1px;
+  align-self: stretch;
+  background: #1e293b;
+  flex-shrink: 0;
+  margin: 2px 0;
+}
+
 /* ── Animations ───────────────────────────────────────────────────────────── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }

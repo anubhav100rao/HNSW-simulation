@@ -266,6 +266,24 @@ export default function App() {
               );
             })}
           </div>
+
+          {/* How it Works — placed here so it's always visible without scrolling */}
+          <section className="panel how-it-works how-it-works-row" aria-label="Algorithm explanation" style={{ marginTop: 12 }}>
+            <div className="how-it-works-item">
+              <span className="how-it-works-label" style={{ color: COLORS.accent }}>⊕ Insert</span>
+              <p>Each node gets a random level ℓ (exponential decay). It&apos;s linked at layers 0…ℓ to its M nearest neighbors.</p>
+            </div>
+            <div className="how-it-works-divider" />
+            <div className="how-it-works-item">
+              <span className="how-it-works-label" style={{ color: COLORS.search }}>◎ Search</span>
+              <p>Start at the entry point on the top layer. Greedily descend through layers to the closest neighbor. At layer 0, expand to find k-NN.</p>
+            </div>
+            <div className="how-it-works-divider" />
+            <div className="how-it-works-item">
+              <span className="how-it-works-label" style={{ color: COLORS.orange }}>⚡ Complexity</span>
+              <p>O(log n) average search — upper layers act as express lanes that skip large distances.</p>
+            </div>
+          </section>
         </div>
 
         {/* ── Right: Stats panel column ── */}
@@ -351,25 +369,7 @@ export default function App() {
             <StepLog steps={allSteps} />
           </section>
 
-          {/* How it Works */}
-          <section className="panel how-it-works" aria-label="Algorithm explanation">
-            <h2 className="panel-title">How it Works</h2>
-            <p>
-              <strong style={{ color: COLORS.accent }}>Insert:</strong> Each node gets a
-              random level ℓ (exponential decay). It&apos;s linked at layers 0…ℓ to its M
-              nearest neighbors.
-            </p>
-            <p>
-              <strong style={{ color: COLORS.search }}>Search:</strong> Start at the entry
-              point on the top layer. Greedily descend through layers, navigating to the
-              closest neighbor at each step. At layer 0, expand search to find k-NN.
-            </p>
-            <p>
-              <strong style={{ color: COLORS.orange }}>Complexity:</strong> O(log n) average
-              search — upper layers act as &ldquo;express lanes&rdquo; skipping large
-              distances.
-            </p>
-          </section>
+
         </aside>
       </div>
     </div>
